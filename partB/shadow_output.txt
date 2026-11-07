@@ -1,0 +1,5 @@
+Shadow comparison on 200 identical single-row requests from data/eta_fresh.csv
+prod      http://127.0.0.1:5101/invocations  model_version ['v1']  p95 13.3 ms
+candidate http://127.0.0.1:5102/invocations  model_version ['v2']  p95 12.8 ms
+mean absolute difference: 9.48 min
+requests differing by more than 10 min: 35.0 %

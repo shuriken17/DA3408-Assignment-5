@@ -1,0 +1,11 @@
+Smoke test of http://127.0.0.1:8100/v1/models/eta:predict, expecting version v1, p95 <= 80.0 ms
+[PASS] health: HTTP 200 {"status":"ok","weight":0.1}
+[PASS] model version: model_version v1
+[PASS] latency: 30 requests, p95 50.3 ms
+[PASS] batch equals one-by-one: batch [37.1, 127.4, 62.9, 256.3, 88.7] vs one by one [37.1, 127.4, 62.9, 256.3, 88.7]
+[FAIL] sanity: plausible range: 24 predictions between -9.7 and 379.5 min
+[PASS] sanity: longer distance is not faster: 2 to 120 km gives [29.4, 50.0, 101.6, 179.0, 333.7]
+[PASS] sanity: more traffic is not faster: traffic 0, 0.5, 1 gives [57.1, 78.5, 99.9]
+[PASS] invalid input returns 422: n_stops=0 returned HTTP 422
+[PASS] infeasible delivery returns 422: 200 km with 30 stops returned HTTP 422
+8/9 checks passed -> FAIL

@@ -1,0 +1,20 @@
+Thresholds: defaults (min_rel_gain=0.03, max_p95_ms=10.0, max_slice_regression=0.05)
+metric          prod  candidate
+mae           11.955      6.105
+mae_rush      19.680      8.580
+mae_rain      11.623      6.285
+p95_ms         3.806      2.291
+relative MAE gain: 0.489
+criteria: {'mae_gain': True, 'p95_latency': True, 'rush_slice': True, 'rain_slice': True}
+promote: True
+
+Thresholds: {'min_rel_gain': 0.6}
+metric          prod  candidate
+mae           11.955      6.105
+mae_rush      19.680      8.580
+mae_rain      11.623      6.285
+p95_ms         1.944      3.011
+relative MAE gain: 0.489
+criteria: {'mae_gain': False, 'p95_latency': True, 'rush_slice': True, 'rain_slice': True}
+promote: False
+

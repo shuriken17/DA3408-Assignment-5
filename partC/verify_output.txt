@@ -1,0 +1,22 @@
+Ray cluster CPUs: 2.0
+replicas after deploy: {'EtaProd': {'RUNNING': 2}, 'EtaCandidate': {'RUNNING': 1}, 'Router': {'RUNNING': 1}}
+CPUs reserved by replicas: 1.00 of 2 (at most 1.50 with 3 candidate replicas)
+
+(a) 1000 customers, weight 0.2: 192 on v2, share 0.192 (one standard error is 0.013)
+    PASS: share within 0.2 +/- 0.04
+
+(b) second call for 200 customers: 0 changed arm
+    PASS: every customer got the same arm again
+
+(c) after deleting and redeploying the identical app: 0 of 200 changed arm
+    v1 replicas before ['ghwpcwdb', 'net5ueqd']
+    v1 replicas after  ['7tigkgpy', 'v98l3gz9']
+    PASS: new replicas, same assignment
+
+(d) weight 0.2 -> 0.5: share now 0.515, 323 moved v1 -> v2, 0 moved v2 -> v1
+    PASS: nobody on the candidate went back to prod
+
+(e) X-Beta: 1 for 50 customers normally on v1: 50 answered by arm v2, versions ['v2']
+    PASS: header override forces the candidate, and only for that request
+
+ALL CHECKS PASSED
