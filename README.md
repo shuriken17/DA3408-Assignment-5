@@ -83,7 +83,7 @@ Make the small file that the load test uses:
 python -c "import pandas as pd, eta_data; pd.read_csv('data/eta_fresh.csv')[eta_data.FEATURES].head(200).to_csv('data/eta_sample.csv', index=False)"
 ```
 
-These commands make a `data` folder. The `data` folder is not in the zip. Run every command from the assignment folder.
+These commands make a `data` folder. Run every command from the assignment folder.
 
 ## Run Part A
 
@@ -249,7 +249,7 @@ This runs 32 test cases.
 
 - Start each server in its own terminal. Stop it with Ctrl+C.
 - The speed numbers change from run to run, often by 20 to 30 percent.
-- The models, `mlflow.db` and `mlruns` are made by the commands above. They are not in the zip.
+- The models, `mlflow.db` and `mlruns` are made by the commands above.
 
 ## AI usage
 
